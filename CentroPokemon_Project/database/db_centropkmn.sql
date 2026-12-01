@@ -4,7 +4,6 @@ CREATE DATABASE IF NOT EXISTS centro_pokemon
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE centro_pokemon;
 
---centros (CentroSede)--
 CREATE TABLE IF NOT EXISTS centros (
   id_centro      VARCHAR(40)  NOT NULL,
   nombre         VARCHAR(100) NOT NULL,
@@ -15,7 +14,6 @@ CREATE TABLE IF NOT EXISTS centros (
   PRIMARY KEY (id_centro)
 ) ENGINE=InnoDB;
 
---personas (Persona) + sus dos subclases--
 CREATE TABLE IF NOT EXISTS personas (
   id_persona     VARCHAR(40)  NOT NULL,
   nombre         VARCHAR(100) NOT NULL,
@@ -26,7 +24,7 @@ CREATE TABLE IF NOT EXISTS personas (
   PRIMARY KEY (id_persona)
 ) ENGINE=InnoDB;
 
---Entrenador(licencia_oficial)--
+
 CREATE TABLE IF NOT EXISTS entrenadores (
   id_persona       VARCHAR(40) NOT NULL,
   licencia_oficial TINYINT(1)  NOT NULL DEFAULT 1,
@@ -35,7 +33,6 @@ CREATE TABLE IF NOT EXISTS entrenadores (
     REFERENCES personas (id_persona) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- Personal(centro_id, cargo, activa)  — las "Enfermeras Joy"
 CREATE TABLE IF NOT EXISTS personal (
   id_persona VARCHAR(40) NOT NULL,
   id_centro  VARCHAR(40) NOT NULL,
@@ -49,7 +46,6 @@ CREATE TABLE IF NOT EXISTS personal (
     REFERENCES centros (id_centro)
 ) ENGINE=InnoDB;
 
---productos (Producto) + Medicina / InsumoCaptura--
 CREATE TABLE IF NOT EXISTS productos (
   id_producto    VARCHAR(40)  NOT NULL,
   id_centro      VARCHAR(40)  NOT NULL,
@@ -80,7 +76,6 @@ CREATE TABLE IF NOT EXISTS insumos_captura (
     REFERENCES productos (id_producto) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
---pokemones (Pokemon)--
 CREATE TABLE IF NOT EXISTS pokemones (
   id_pokemon        VARCHAR(40)  NOT NULL,
   id_centro         VARCHAR(40)  NOT NULL,
